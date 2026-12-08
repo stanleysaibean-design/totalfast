@@ -97,6 +97,8 @@ export async function scheduleSeason(key: string, season: FastingSeason, traditi
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: 'Fasting calendar',
+      // eslint-plugin-import can't follow this enum through expo-notifications 58's re-exports; TypeScript resolves it.
+      // eslint-disable-next-line import/namespace
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
